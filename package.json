@@ -1,0 +1,54 @@
+{
+  "name": "kod-kz",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:migrate": "node scripts/migrate.mjs",
+    "test": "vitest run",
+    "test:e2e": "node e2e/run.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geologica": "^5.3.1",
+    "@fontsource/bad-script": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/comfortaa": "^5.3.1",
+    "@fontsource/golos-text": "^5.3.1",
+    "@fontsource/lobster": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/pacifico": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1",
+    "@fontsource/rubik-glitch": "^5.3.1",
+    "@fontsource/rubik-spray-paint": "^5.3.1",
+    "@fontsource/rubik-wet-paint": "^5.3.1",
+    "@fontsource/tektur": "^5.3.1",
+    "@fontsource/yeseva-one": "^5.3.1",
+    "fabric": "^7.4.0",
+    "idb-keyval": "^6.3.0",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,7 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: kod, POSTGRES_PASSWORD: kod, POSTGRES_DB: kod }
+    ports: ["5432:5432"]
+    volumes: ["kod_db:/var/lib/postgresql/data"]
+volumes: { kod_db: {} }
