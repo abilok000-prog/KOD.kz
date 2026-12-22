@@ -36,11 +36,11 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/[l
       <div className="grid content-start gap-8">
         {o.lines.map((l, i) => <section key={i} className="border-t-4 border-violet pt-4">
           <h2 className="flex justify-between gap-4 text-[26px] !tracking-[-0.02em]">{PRODUCTS[l.product][lang]}<span className="text-[18px]">{l.unitPrice === null ? t.p.tbd : formatPrice(l.unitPrice * l.qty)}</span></h2>
-          <p className="mt-1 text-[16px] text-smoke">{COLORS[l.color][lang]}, {l.size}, {l.qty} ×</p>
+          <p className="mt-1 text-[16px] text-smoke">{COLORS[l.color][lang]}, {l.size}, × {l.qty}</p>
           <div className="mt-4 grid grid-cols-2 gap-3">
-            {l.files.map((f) => { const src = `/api/files/${f.id}?k=${o.key}`, side = f.side === "front" ? t.p.front : t.p.back; return <figure key={f.id} className={`overflow-hidden rounded-[20px] ${f.kind === "print" ? "bg-[repeating-conic-gradient(#8d86a3_0_25%,#7a7390_0_50%)] bg-[length:22px_22px]" : "bg-mist"}`}>
+            {l.files.map((f) => { const src = `/api/files/${f.id}?k=${o.key}`, side = f.side === "front" ? t.p.front : t.p.back; return <figure key={f.id}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt={`${f.kind === "print" ? t.o.print : t.o.mockup}, ${side}`} loading="lazy" className="aspect-square w-full object-contain" />
+              <img src={src} alt={`${f.kind === "print" ? t.o.print : t.o.mockup}, ${side}`} loading="lazy" className={`aspect-square w-full rounded-[20px] object-contain ${f.kind === "print" ? "bg-[repeating-conic-gradient(#8d86a3_0_25%,#7a7390_0_50%)] bg-[length:22px_22px]" : "bg-mist"}`} />
               <figcaption><a href={`${src}&download`} className="flex min-h-14 items-center justify-between gap-2 bg-white pt-2 text-[15px] font-semibold hover:text-violet"><span>{f.kind === "print" ? t.o.print : t.o.mockup}<span className="note block font-normal">{side}, {f.width}×{f.height}</span></span><Icon name="save" size={20} /></a></figcaption>
             </figure>; })}
           </div></section>)}

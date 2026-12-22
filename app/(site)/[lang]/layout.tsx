@@ -16,5 +16,5 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  return <html lang={lang}><body>{children}</body></html>;
+  return <html lang={lang} data-scroll-behavior="smooth"><body>{children}</body></html>;
 }
