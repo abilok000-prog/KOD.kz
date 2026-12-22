@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: kod-kz
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run db:migrate && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_VERSION, value: 22.24.0 }
+      - { key: DATABASE_URL, sync: false }
+      - { key: WHATSAPP_NUMBER, sync: false }
+      - { key: SITE_URL, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
+      - { key: SESSION_SECRET, generateValue: true }
+      - { key: OPENAI_API_KEY, sync: false }
+      - { key: CLIENT_IP_HEADER, value: cf-connecting-ip }
